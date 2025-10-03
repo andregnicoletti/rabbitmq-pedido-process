@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  postgres-ms-pedidos-processamento:
+    image: postgres:15
+    container_name: postgres-db-ms-pedidos-processamento
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mudar123
+      POSTGRES_DB: ms-processamento
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data-ms-pedidos-processamento:/var/lib/postgresql/data
+
+volumes:
+  postgres_data-ms-pedidos-processamento:
